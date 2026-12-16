@@ -1,0 +1,24 @@
+<!-- Factory-owned file: agents must not edit it. Dependencies are added by the factory
+     (its scripts/AddDependency tool) at exact versions; shared settings live in
+     Directory.Build.props. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>Trysac.EfcoreTenantIsolation</AssemblyName>
+    <RootNamespace>Trysac.EfcoreTenantIsolation</RootNamespace>
+    <PackageId>Trysac.EfcoreTenantIsolation</PackageId>
+    <Version>0.1.0</Version>
+    <Description>Row-level multitenancy for EF Core with global query filters, interceptors and a tenant leak test suite</Description>
+    <Authors>Miguel Gomez</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/Trysac/u1313-efcore-tenant-isolation</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Trysac/u1313-efcore-tenant-isolation</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>
