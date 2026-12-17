@@ -2,24 +2,27 @@
 
 ## Purpose
 
-`Trysac.EfcoreTenantIsolation` is a small, dependency-free .NET library: Row-level multitenancy for EF Core with global query filters, interceptors and a tenant leak test suite
+`Trysac.EfcoreTenantIsolation` is a small .NET 10 library built on EF Core 10: Row-level multitenancy
+for EF Core with global query filters, interceptors and a tenant leak test suite
 
 ## Shape
 
 ```text
 caller code --> namespace Trysac.EfcoreTenantIsolation (src/)
                     |
-                    +-- static classes with pure functions; no I/O, no global mutable state
-                    +-- internal helpers (optional)
+                    +-- model builder extension (ApplyTenantIsolation) and interceptors
+                    +-- AmbientTenant: the active tenant flows through AsyncLocal
+                    +-- TenantLeakSuite: seeds two tenants and reports every leak
 ```
 
 - **Public API**: every `public` type and member of the assembly. `internal` types may change
   without a major version.
-- **Errors**: invalid input throws an `ArgumentException` subclass of the library (such as
-  `BlankInputException`) documented with `<exception>`; null arguments throw
-  `ArgumentNullException`. The library never writes to the console or exits.
-- **Side effects**: none. If a feature needs I/O, accept a `Stream`, a `TextReader` or a small
-  interface instead of opening resources, and record the choice in an ADR.
+- **Errors**: a tenant isolation violation throws `TenantIsolationException` (stable code
+  `tenant_isolation`); null arguments throw `ArgumentNullException`. The Library never writes to
+  the console or exits.
+- **Dependencies**: `Microsoft.EntityFrameworkCore` 10; the SQLite and PostgreSQL providers are
+  referenced by the tests. The active tenant is ambient state held in an `AsyncLocal`, so it flows
+  with the asynchronous execution context.
 
 ## Quality contract
 
